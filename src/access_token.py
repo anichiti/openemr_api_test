@@ -1,0 +1,77 @@
+import requests
+import base64
+from pathlib import Path
+
+from src.registration import REDIRECT_URI, get_client_id_from_file, get_client_secret_from_file, data_dir
+
+TOKEN_URL = "https://in-info-web20.luddy.indianapolis.iu.edu/oauth2/default/token"
+
+
+def get_url_from_file():
+    file_path = Path(data_dir / "url_from_browser.txt")
+    with open(file_path, 'r') as f:
+        url_from_browser = f.readline()
+    return url_from_browser
+
+
+def get_code_from_url():
+    url_from_browser = get_url_from_file()
+    url_part = url_from_browser.split('?')[1]
+    code_part = url_part.split('&')[0]
+    code_value = code_part.split('=')[1]
+    return code_value
+
+
+def get_encoded_credentials():
+    client_id = get_client_id_from_file()
+    client_secret = get_client_secret_from_file()
+    credentials = f"{client_id}:{client_secret}"
+
+    # Encode the credentials string to bytes
+    credentials_bytes = credentials.encode('ascii')
+
+    # Convert the bytes to base64
+    encoded_credentials = base64.b64encode(credentials_bytes)
+
+    return encoded_credentials
+
+
+def get_payload():
+    payload = {
+        'client_id': get_client_id_from_file(),
+        'grant_type': 'authorization_code',
+        'code': get_code_from_url(),
+        'redirect_url': REDIRECT_URI,
+    }
+    return payload
+
+
+def get_headers():
+    headers = {
+        'Authorization': f"Basic {get_encoded_credentials()}",
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'content-type': 'application/x-www-form-urlencoded'
+    }
+    return headers
+
+
+def get_access_token():
+    response = requests.request(method="POST", url=TOKEN_URL, data=get_payload(), headers=get_headers())
+    if response.status_code == 200:
+        access_token = response.json().get('access_token')
+        id_token = response.json().get('id_token')
+        refresh_token = response.json().get('refresh_token')
+        access_token_path = Path(data_dir / "access_token.txt")
+        access_token_path.touch(exist_ok=True)
+        with open(access_token_path, 'w') as f:
+            f.write(f'Access token: {access_token} \n')
+            f.write(f'ID token: {id_token} \n')
+            f.write(f'Refresh token: {refresh_token} \n')
+        print(f"Access token:{response.json().get('access_token')}")
+    else:
+        print(f"Error: {response.status_code}")
+        print(f"Error: {response.json()}")
+
+
+if __name__ == '__main__':
+    get_access_token()
