@@ -1,7 +1,6 @@
 import requests
 import base64
 from pathlib import Path
-
 from src.registration import REDIRECT_URI, get_client_id_from_file, get_client_secret_from_file, data_dir
 
 TOKEN_URL = "https://in-info-web20.luddy.indianapolis.iu.edu/oauth2/default/token"
@@ -10,49 +9,61 @@ TOKEN_URL = "https://in-info-web20.luddy.indianapolis.iu.edu/oauth2/default/toke
 def get_url_from_file():
     file_path = Path(data_dir / "url_from_browser.txt")
     with open(file_path, 'r') as f:
-        url_from_browser = f.readline()
-    return url_from_browser
+        url_from_browser = f.readline().strip()
+        if len(url_from_browser.strip()) == 0:
+            raise ValueError("No URL found in url_from_browser.txt")
+        else:
+            return url_from_browser
 
 
 def get_code_from_url():
-    url_from_browser = get_url_from_file()
-    url_part = url_from_browser.split('?')[1]
-    code_part = url_part.split('&')[0]
-    code_value = code_part.split('=')[1]
-    return code_value
+    try:
+        url_from_browser = get_url_from_file()
+        url_part = url_from_browser.split('?')[1]
+        code_part = url_part.split('&')[0]
+        code_value = code_part.split('=')[1]
+        return code_value
+    except ValueError as e:
+        print(f'ValueError - unable to code from URL: {e}')
 
 
 def get_encoded_credentials():
-    client_id = get_client_id_from_file()
-    client_secret = get_client_secret_from_file()
-    credentials = f"{client_id}:{client_secret}"
-
-    # Encode the credentials string to bytes
-    credentials_bytes = credentials.encode('ascii')
-
-    # Convert the bytes to base64
-    encoded_credentials = base64.b64encode(credentials_bytes)
-
-    return encoded_credentials
+    try:
+        client_id = get_client_id_from_file()
+        client_secret = get_client_secret_from_file()
+        credentials = f"{client_id}:{client_secret}"
+        # Encode the credentials string to bytes
+        credentials_bytes = credentials.encode('ascii')
+        # Convert the bytes to base64
+        encoded_credentials = base64.b64encode(credentials_bytes)
+        return encoded_credentials
+    except ValueError as e:
+        print(f"ValueError - Unable to get encoded credentials: {e}")
 
 
 def get_payload():
-    payload = {
-        'client_id': get_client_id_from_file(),
-        'grant_type': 'authorization_code',
-        'code': get_code_from_url(),
-        'redirect_url': REDIRECT_URI,
-    }
-    return payload
+    try:
+        payload = {
+            'client_id': get_client_id_from_file(),
+            'grant_type': 'authorization_code',
+            'code': get_code_from_url(),
+            'redirect_url': REDIRECT_URI,
+        }
+        return payload
+    except ValueError as e:
+        print(f'ValueError - Error when generating payload: {e}')
 
 
 def get_headers():
-    headers = {
-        'Authorization': f"Basic {get_encoded_credentials()}",
-        'Content-Type': 'application/x-www-form-urlencoded',
-        'content-type': 'application/x-www-form-urlencoded'
-    }
-    return headers
+    try:
+        headers = {
+            'Authorization': f"Basic {get_encoded_credentials()}",
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'content-type': 'application/x-www-form-urlencoded'
+        }
+        return headers
+    except ValueError as e:
+        print(f'ValueError - Error when generating headers: {e}')
 
 
 def get_access_token():
@@ -61,15 +72,21 @@ def get_access_token():
         access_token = response.json().get('access_token')
         id_token = response.json().get('id_token')
         refresh_token = response.json().get('refresh_token')
+        token_type = response.json().get('token_type')
+        expires_in = response.json().get('expires_in')
+
         access_token_path = Path(data_dir / "access_token.txt")
         access_token_path.touch(exist_ok=True)
         with open(access_token_path, 'w') as f:
-            f.write(f'Access token: {access_token} \n')
-            f.write(f'ID token: {id_token} \n')
-            f.write(f'Refresh token: {refresh_token} \n')
-        print(f"Access token:{response.json().get('access_token')}")
+            f.write(f'access_token:{access_token}\n')
+            f.write(f'id_token:{id_token}\n')
+            f.write(f'refresh_token:{refresh_token}\n')
+            f.write(f'token_type:{token_type}\n')
+            f.write(f'expires_in:{expires_in}\n')
+
+        print(f"access_token:{response.json().get('access_token')}")
     else:
-        print(f"Error: {response.status_code}")
+        print(f"Error when trying to generate access token: {response.status_code}")
         print(f"Error: {response.json()}")
 
 

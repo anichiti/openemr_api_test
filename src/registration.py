@@ -52,6 +52,10 @@ def get_client_id_from_file():
     file_path = Path(data_dir / "client_id.txt")
     with open(file_path, 'r') as f:
         client_id = f.readline()
+        if len(client_id) == 0:
+            raise ValueError("ValueError - No client_id found in client_id.txt")
+        else:
+            return client_id
     return client_id
 
 
@@ -59,6 +63,10 @@ def get_client_secret_from_file():
     file_path = Path(data_dir / "client_secret.txt")
     with open(file_path, 'r') as f:
         client_secret = f.readline()
+        if len(client_secret) == 0:
+            raise ValueError("ValueError - No client_secret found in client_secret.txt")
+        else:
+            return client_secret
     return client_secret
 
 
