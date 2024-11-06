@@ -33,5 +33,5 @@ def get_fhir_patient(resource_id):
 
 
 if __name__ == '__main__':
-    get_fhir_resource(resource_name='Condition')
+    get_fhir_resource(resource_name='Patient')
     # get_fhir_patient(resource_id='985ac6ec-8b98-437c-87c7-d90d9c262779')
