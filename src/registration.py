@@ -3,7 +3,7 @@ import requests
 import json
 from pathlib import Path
 
-CLIENT_NAME = f"Tester_{random.randint(a=1, b=50)}_App"
+CLIENT_NAME = f"Tester_{random.randint(a=999, b=9999)}_App"
 EMAIL = "sample@gmail.com"
 
 URL = "https://in-info-web20.luddy.indianapolis.iu.edu/oauth2/default/registration"
