@@ -133,8 +133,11 @@ def search_condition(patient_resource_id):
         for item in entry:
             resource_type = item['resource']['resourceType']
             resource_id = item['resource']['id']
+            code = item['resource']['code']['coding'][0]['code']
             print(f'Resource type: {resource_type}')
             print(f'Resource ID: {resource_id}')
+            print(f'Code: {code}')
+            print()
 
     else:
         print('No results found')

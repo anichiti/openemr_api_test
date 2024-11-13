@@ -80,10 +80,10 @@ def constraint_7():
 def expression_constraint(search_string):
     response = requests.get(f'{BASE_HERMES_URL}/search?constraint={search_string}')
     data = response.json()
-    print(data)
+    pprint(data)
 
 
 if __name__ == '__main__':
-    string_value = constraint_6().strip()
+    string_value = constraint_5().strip()
     print()
     expression_constraint(search_string=string_value)
