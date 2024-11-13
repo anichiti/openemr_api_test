@@ -1,19 +1,24 @@
 import requests
 import base64
+import json
 from pathlib import Path
-from src.registration import REDIRECT_URI, get_client_id_from_file, get_client_secret_from_file, data_dir
-
-TOKEN_URL = "https://in-info-web20.luddy.indianapolis.iu.edu/oauth2/default/token"
+from src.registration import REDIRECT_URI, get_client_id_from_file, get_client_secret_from_file, data_dir, TOKEN_URL
 
 
 def get_url_from_file():
     file_path = Path(data_dir / "url_from_browser.txt")
-    with open(file_path, 'r') as f:
-        url_from_browser = f.readline().strip()
-        if len(url_from_browser.strip()) == 0:
-            raise ValueError("No URL found in url_from_browser.txt")
-        else:
-            return url_from_browser
+    if not file_path.exists():
+        raise FileNotFoundError("Error: url_from_browser.txt file not found.")
+    try:
+        with open(file_path, 'r') as f:
+            url_from_browser = f.readline().strip()
+            if len(url_from_browser.strip()) == 0:
+                raise ValueError("No URL found in url_from_browser.txt")
+            else:
+                return url_from_browser
+    except Exception as e:
+        print(f"An error occurred while reading the URL: {e}")
+        return None
 
 
 def get_code_from_url():
@@ -69,21 +74,10 @@ def get_headers():
 def get_access_token():
     response = requests.request(method="POST", url=TOKEN_URL, data=get_payload(), headers=get_headers())
     if response.status_code == 200:
-        access_token = response.json().get('access_token')
-        id_token = response.json().get('id_token')
-        refresh_token = response.json().get('refresh_token')
-        token_type = response.json().get('token_type')
-        expires_in = response.json().get('expires_in')
-
-        access_token_path = Path(data_dir / "access_token.txt")
+        access_token_path = Path(data_dir / "access_token.json")
         access_token_path.touch(exist_ok=True)
         with open(access_token_path, 'w') as f:
-            f.write(f'access_token:{access_token}\n')
-            f.write(f'id_token:{id_token}\n')
-            f.write(f'refresh_token:{refresh_token}\n')
-            f.write(f'token_type:{token_type}\n')
-            f.write(f'expires_in:{expires_in}\n')
-
+            json.dump(response.json(), f, ensure_ascii=False, indent=4)
         print(f"access_token:{response.json().get('access_token')}")
     else:
         print(f"Error when trying to generate access token: {response.status_code}")

@@ -1,3 +1,4 @@
+import json
 import requests
 from pprint import pprint
 from pathlib import Path
@@ -5,11 +6,18 @@ from src.registration import data_dir
 
 
 def get_access_token_from_file():
-    file_path = Path(data_dir / "access_token.txt")
-    with open(file_path, 'r') as f:
-        access_token_string = f.readline().strip()
-        access_token = access_token_string.split(':')[1]
-    return access_token
+    file_path = Path(data_dir / "access_token.json")
+    if not file_path.exists():
+        print("Error: access_token.json file not found.")
+        return None
+    try:
+        with open(file_path, 'r') as json_file:
+            json_data = json.load(json_file)
+            access_token = json_data.get("access_token")
+        return access_token
+    except (json.JSONDecodeError, KeyError) as e:
+        print(f"Error reading access token from file: {e}")
+        return None
 
 
 def get_fhir_resource(resource_name):
@@ -33,5 +41,6 @@ def get_fhir_patient(resource_id):
 
 
 if __name__ == '__main__':
-    get_fhir_resource(resource_name='Patient')
-    # get_fhir_patient(resource_id='985ac6ec-8b98-437c-87c7-d90d9c262779')
+    print(get_access_token_from_file())
+    # get_fhir_resource(resource_name='Patient')
+    get_fhir_patient(resource_id='985ac6ec-8b98-437c-87c7-d90d9c262779')
