@@ -49,6 +49,7 @@ def renew_access_token():
         access_token_path.touch(exist_ok=True)
         with open(access_token_path, 'w') as f:
             json.dump(response.json(), f, ensure_ascii=False, indent=4)
+        print(f'New access token generated and saved to {access_token_path.name}')
         print(f"access_token:{response.json().get('access_token')}")
     else:
         print(f"Error when trying to generate access token: {response.status_code}")
