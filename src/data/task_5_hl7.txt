@@ -1,0 +1,1 @@
+MSH|^~\&|FHIR_APP|OPENEMR|HL7_ENGINE|PRIMARY_EHR|20250505145346||ADT^A01|MSG00001|P|2.5PID|1||||Denesik^Jayson||19790214|MPV1||I||||||||||||||||||||||||||||||||||||||||||20250505DG1|1|R56.9|Unspecified convulsions|Disorder of cellular component of blood||F

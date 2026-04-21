@@ -1,0 +1,1 @@
+MSH|^~\&|SendingApp|SendingFac|ReceivingApp|ReceivingFac|20250507102806||ADT^A01|717557|P|2.5PID|1||985ac771-5c00-4d91-9fb2-82b0a09cc6e1||Denesik^Jayson||19790214|M|||891 Will Landing^Quincy^Massachusetts^02170PV1|1|O||||||||||||||||||||||||||||||||||||||||||20250507102806DG1|1||D53.2^Scorbutic anemia^ICD-10|Anemia|A

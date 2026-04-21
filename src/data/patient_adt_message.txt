@@ -1,0 +1,1 @@
+MSH|^~\&|OpenEMR|FHIR|PrimaryCareEHR|FHIR|20250430||ADT^A01|MSG00001|P|2.5PID|1||23709||Denesik^Jayson||19790214|MPV1|1|I||||||||||||||||||||||||||||||||||||||||||19790214DG1|1||414022008^Disorder of cellular component of blood^SCT|Disorder of cellular component of blood||F

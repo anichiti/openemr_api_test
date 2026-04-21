@@ -1,0 +1,1 @@
+MSH|^~\&|||||20250430200526||ADT^A01|MSG00001|P|2.5PID|1||985ac6ea-c3e8-4bd4-ae43-41683cb26135^^^FHIRServer||Kuvalis^Abdul||19950423|MPV1|1|I||||||||||||||||||||||||||||||||||||||||||202504302005DG1|1||R69^Unknown and unspecified causes of morbidity^ICD-10|Unknown and unspecified causes of morbidity|F|20250430|W

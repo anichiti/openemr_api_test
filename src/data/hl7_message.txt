@@ -1,0 +1,1 @@
+MSH|^~\&|MyApp|SendingFacility|ReceivingApp|ReceivingFacility|20250430120000||ADT^A01|MSG00001|P|2.5PID|1||1950||Denesik^Jayson||19790214|M|||891 Will Landing^Quincy^Massachusetts^02170^^HPV1|1|IDG1|1||D64.9^ICD-10 Term^I10|Anemia
